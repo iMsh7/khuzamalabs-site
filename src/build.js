@@ -33,6 +33,8 @@ const APPS=[{id:'muntabih',store:'https://apps.apple.com/app/id6844005143',legal
   f:[['item','See what is left at a glance','A clear countdown for every item, with its date, repeat and reminders.',''],['add','One for each car and person','Name your own categories and pick the icon and colour.',''],['costs','Know your monthly costs','What is paid and what is coming up, by category.',''],['widgets','Right on your Home Screen','Your next date without opening the app. Part of Pro.','']],
   t:[['Hijri and Gregorian','Show dates in the Hijri calendar, the Gregorian calendar, or both.'],['Scan the paper','Muntabih reads the expiry date from a photo. Part of Pro.'],['No ads, no tracking','We have no servers receiving your data, and we never collect or sell it.']]}}];
 const URL_='https://khuzamalabs.com/';
+// The language switch: one link, the knob sits on the current language.
+const swap=(l,href)=>{const o=l==='ar'?'en':'ar';return`<a class="swap" href="${href}" hreflang="${o}" lang="${o}" aria-label="${L[l].other}"><span${l==='en'?' class="on"':''} lang="en">EN</span><span${l==='ar'?' class="on"':''} lang="ar">ع</span></a>`};
 const page=(l,file,twin,title,desc,cls,main,abs='')=>{const t=L[l],o=l==='ar'?'en':'ar',other=abs?(abs+twin).replace(/\/index\.html$/,'/'):twin,h=abs+t.home,u=f=>URL_+f.replace(/index\.html$/,''),ar=l==='ar'?file:twin,en=l==='ar'?twin:file;
 fs.mkdirSync(path.dirname(S+file),{recursive:true});fs.writeFileSync(S+file,`<!DOCTYPE html>
 <html lang="${l}" dir="${t.dir}">
@@ -61,7 +63,7 @@ fs.mkdirSync(path.dirname(S+file),{recursive:true});fs.writeFileSync(S+file,`<!D
 <body class="${cls}">
 <a class="skip" href="#main">${t.skip}</a>
 <img class="still" src="${abs}img/symbol.svg" alt=""><canvas id="sky" aria-hidden="true"></canvas>
-${cls==='bio'?'':`<header class="bar"><a class="home" href="${h}">${word()}</a><a class="sec" href="${abs}products${t.sfx}.html"${file.startsWith('products')?' aria-current="page"':''}>${t.nav[0]}</a><a class="sec" href="${abs}about${t.sfx}.html"${file.startsWith('about')?' aria-current="page"':''}>${t.nav[1]}</a><a class="sec" href="${other}" lang="${o}" hreflang="${o}">${t.other}</a><a class="go" href="${abs}contact${t.sfx}.html">${t.nav[2]}</a></header>`}
+${cls==='bio'?'':`<header class="bar"><a class="home" href="${h}">${word()}</a><a class="sec" href="${abs}products${t.sfx}.html"${file.startsWith('products')?' aria-current="page"':''}>${t.nav[0]}</a><a class="sec" href="${abs}about${t.sfx}.html"${file.startsWith('about')?' aria-current="page"':''}>${t.nav[1]}</a><a class="go" href="${abs}contact${t.sfx}.html">${t.nav[2]}</a>${swap(l,other)}</header>`}
 <main id="main">
 ${main}
 </main>
@@ -82,7 +84,7 @@ P('about',t.nav[1],t.story[0],`<section class="head story" data-sky=".68,-.1,1.4
 <section class="pad" data-sky=".62,-.1,1,-.9,.4,0,.5" data-sky-s=".6,.5,1.1,-.8,.5,0,.3"><div class="in ways"><h2 class="rise">${t.waysh}</h2><ul>${t.ways.map(([a,c])=>`<li class="rise"><h3>${a}</h3><p>${c}</p></li>`).join('')}</ul></div></section>`);
 P('contact',t.nav[2],t.talkp,`<section class="talk pad" id="contact" data-sky="0,0,1.15,-.35,0,0,.3" data-sky-s="0,-.1,1.5,-.35,0,0,.24"><div class="in"><h1>${t.talk}</h1><p>${t.talkp}</p><a class="mail" href="mailto:${MAIL}">${MAIL}</a><ul class="soc">${SOC.map(([a,x])=>`<li><a href="${x}" lang="en">${a}</a></li>`).join('')}</ul></div></section>`);
 // The page for the social profiles: khuzamalabs.com/links
-page(l,'links'+t.sfx+'.html','links'+L[o].sfx+'.html',t.links,t.desc,'bio',`<section class="in" data-sky="0,.62,.36,-.35,0,0,1" data-sky-s="0,.62,.66,-.35,0,0,1"><a class="lang" href="links${L[o].sfx}.html" lang="${o}" hreflang="${o}">${t.other}</a>
+page(l,'links'+t.sfx+'.html','links'+L[o].sfx+'.html',t.links,t.desc,'bio',`<section class="in" data-sky="0,.62,.36,-.35,0,0,1" data-sky-s="0,.62,.66,-.35,0,0,1">${swap(l,'links'+L[o].sfx+'.html')}
 <h1><a href="${t.home}">${word()}</a></h1><p>${t.tag}</p>
 ${APPS.map(a=>`<a class="app-link" href="${a.store}"><img class="icon" src="img/${a.id}-icon.png" alt="" width="240" height="240"><span><b>${a[l].name}</b>${a[l].line}</span><span class="go mint">${t.get}</span></a>`).join('')}
 <ul>${[...SOC,[t.site,t.home],[t.mail,'mailto:'+MAIL]].map(([a,x],i)=>`<li><a href="${x}"${i<3?' lang="en"':''}>${a}</a></li>`).join('')}</ul></section>`);
