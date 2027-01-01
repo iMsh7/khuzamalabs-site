@@ -7,7 +7,7 @@ if(dots.length!==51)throw'dots';
 fs.writeFileSync(S+'site.js',fs.readFileSync(__dirname+'/site.js','utf8').replace('/*DOTS*/[]',JSON.stringify(dots)));
 fs.copyFileSync(__dirname+'/style.css',S+'style.css');
 const word=()=>b.caps(22,'currentColor').replace('<svg ','<svg role="img" aria-label="Khuzama Labs" class="word" ');
-const MAIL='khuzamalabs@gmail.com',SOC=[['TikTok','https://www.tiktok.com/@khuzamalabs'],['X','https://x.com/khuzamalabs'],['Instagram','https://www.instagram.com/khuzamalabs']];
+const MAIL='info@khuzamalabs.com',SOC=[['TikTok','https://www.tiktok.com/@khuzamalabs'],['X','https://x.com/khuzamalabs'],['Instagram','https://www.instagram.com/khuzamalabs']];
 const L={
 ar:{dir:'rtl',home:'index.html',sfx:'',brand:'خزامى لابز',other:'English',skip:'انتقل للمحتوى',
  desc:'خزامى لابز تصنع تطبيقات بسيطة تسهّل يومك. أول تطبيقاتنا «منتبه» متوفر الآن في App Store.',
