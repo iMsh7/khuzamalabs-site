@@ -87,6 +87,12 @@ footer .rows{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center;font-si
 .doc article a{text-underline-offset:5px;text-decoration-color:var(--lilac)}.doc article a:hover{color:var(--lilac)}.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .tabs{display:flex;gap:10px;margin-bottom:34px}.tabs a{min-height:46px;display:inline-flex;align-items:center;padding:6px 20px;border-radius:13px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}.tabs a[aria-current]{background:var(--lilac);color:#160C20}.tabs a[aria-current]:hover{color:#160C20}
 
+.bio main{min-height:100svh;display:grid}.bio .in{max-width:480px;min-height:100svh;padding-block:min(36svh,340px) 28px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.bio .lang{position:absolute;top:14px;inset-inline-end:20px;min-height:46px;display:flex;align-items:center;text-decoration:none}.bio h1{color:var(--lilac);line-height:1}.bio h1 a{display:block;padding:8px}.bio .word{height:26px}.bio p{margin:8px 0 26px;font-size:18px;color:#DDD3E7}
+.app-link{width:100%;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;text-decoration:none;padding:18px;border-radius:24px;background:linear-gradient(160deg,#101A18,#0F4A39);box-shadow:inset 0 0 0 1px #ffffff24;line-height:1.55;font-size:15px;color:#DCEFE7}.app-link .icon{width:64px;border-radius:15px}.app-link b{display:block;font-size:21px;font-weight:600;color:#fff}.app-link .go{grid-column:1/-1;min-height:52px;font-size:17px}.app-link:hover .go{background:var(--mint)}
+.bio ul{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}.bio li{grid-column:span 2}.bio li:nth-child(n+4){grid-column:span 3}.bio li a{display:grid;place-items:center;min-height:56px;border-radius:16px;text-decoration:none;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.bio li a:hover{color:var(--lilac)}
+.bio .still{width:min(60vw,300px);top:40px;inset-inline:0;margin-inline:auto}
+
 .js .rise{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.js .rise.in-view{opacity:1;transform:none}
 @media(max-width:900px){
 .show,.ways,.app .hero .in{grid-template-columns:minmax(0,1fr)}.ways h2{position:static}
