@@ -33,13 +33,13 @@ const APPS=[{id:'muntabih',store:'https://apps.apple.com/app/id6844005143',legal
   f:[['item','See what is left at a glance','A clear countdown for every item, with its date, repeat and reminders.',''],['add','One for each car and person','Name your own categories and pick the icon and colour.',''],['costs','Know your monthly costs','What is paid and what is coming up, by category.',''],['widgets','Right on your Home Screen','Your next date without opening the app. Part of Pro.','']],
   t:[['Hijri and Gregorian','Show dates in the Hijri calendar, the Gregorian calendar, or both.'],['Scan the paper','Muntabih reads the expiry date from a photo. Part of Pro.'],['No ads, no tracking','We have no servers receiving your data, and we never collect or sell it.']]}}];
 const URL_='https://khuzamalabs.com/';
-const page=(l,file,twin,title,desc,cls,main,abs='')=>{const t=L[l],o=l==='ar'?'en':'ar',h=abs+t.home,u=f=>URL_+(f==='index.html'?'':f),ar=l==='ar'?file:twin,en=l==='ar'?twin:file;
-fs.writeFileSync(S+file,`<!DOCTYPE html>
+const page=(l,file,twin,title,desc,cls,main,abs='')=>{const t=L[l],o=l==='ar'?'en':'ar',other=abs?(abs+twin).replace(/\/index\.html$/,'/'):twin,h=abs+t.home,u=f=>URL_+f.replace(/index\.html$/,''),ar=l==='ar'?file:twin,en=l==='ar'?twin:file;
+fs.mkdirSync(path.dirname(S+file),{recursive:true});fs.writeFileSync(S+file,`<!DOCTYPE html>
 <html lang="${l}" dir="${t.dir}">
 <head>
 <meta charset="utf-8">
 <title>${title}</title>
-<meta name="claude:search" content="Website of Khuzama Labs, a maker of simple mobile apps, in Arabic and English. Visitors see its released apps, starting with the Muntabih expiry reminder, read about the company and get in touch. Dark pages over a moving 3D field of lilac beads shaped like the logo.">
+<meta name="claude:search" content="Website of Khuzama Labs, a maker of simple mobile apps, in Arabic and English. Visitors see its released apps, starting with the Muntabih expiry reminder, read about the brand and get in touch. Dark pages over a moving 3D field of lilac beads shaped like the logo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${desc}">
 <meta name="theme-color" content="#0B090E">
@@ -61,11 +61,11 @@ fs.writeFileSync(S+file,`<!DOCTYPE html>
 <body class="${cls}">
 <a class="skip" href="#main">${t.skip}</a>
 <img class="still" src="${abs}img/symbol.svg" alt=""><canvas id="sky" aria-hidden="true"></canvas>
-<header class="bar"><a class="home" href="${h}">${word()}</a><a class="sec" href="${abs}products${t.sfx}.html"${file.startsWith('products')?' aria-current="page"':''}>${t.nav[0]}</a><a class="sec" href="${abs}about${t.sfx}.html"${file.startsWith('about')?' aria-current="page"':''}>${t.nav[1]}</a><a class="sec" href="${abs+twin}" lang="${o}" hreflang="${o}">${t.other}</a><a class="go" href="${abs}contact${t.sfx}.html">${t.nav[2]}</a></header>
+<header class="bar"><a class="home" href="${h}">${word()}</a><a class="sec" href="${abs}products${t.sfx}.html"${file.startsWith('products')?' aria-current="page"':''}>${t.nav[0]}</a><a class="sec" href="${abs}about${t.sfx}.html"${file.startsWith('about')?' aria-current="page"':''}>${t.nav[1]}</a><a class="sec" href="${other}" lang="${o}" hreflang="${o}">${t.other}</a><a class="go" href="${abs}contact${t.sfx}.html">${t.nav[2]}</a></header>
 <main id="main">
 ${main}
 </main>
-<footer><div class="in"><div class="big" aria-hidden="true">${word()}</div><div class="rows"><span>${t.foot}</span><a href="${abs}products${t.sfx}.html">${t.nav[0]}</a><a href="${abs}about${t.sfx}.html">${t.nav[1]}</a><a href="${abs}contact${t.sfx}.html">${t.nav[2]}</a>${SOC.map(([a,x])=>`<a href="${x}" lang="en">${a}</a>`).join('')}<a href="${abs+twin}" lang="${o}">${t.other}</a></div></div></footer>
+<footer><div class="in"><div class="big" aria-hidden="true">${word()}</div><div class="rows"><span>${t.foot}</span><a href="${abs}products${t.sfx}.html">${t.nav[0]}</a><a href="${abs}about${t.sfx}.html">${t.nav[1]}</a><a href="${abs}contact${t.sfx}.html">${t.nav[2]}</a>${SOC.map(([a,x])=>`<a href="${x}" lang="en">${a}</a>`).join('')}<a href="${other}" lang="${o}">${t.other}</a></div></div></footer>
 <script src="${abs}site.js"></script>
 </body>
 </html>
@@ -84,4 +84,11 @@ P('contact',t.nav[2],t.talkp,`<section class="talk pad" id="contact" data-sky="0
 for(const a of APPS){const x=a[l];
 page(l,a.id+t.sfx+'.html',a.id+L[o].sfx+'.html',`${x.name} | ${t.brand}`,x.line,'app',`<section class="hero" data-sky=".55,0,1.25,-.5,0,1,.7" data-sky-s="0,-.5,1.5,-.5,0,1,.3"><div class="in"><div><div class="name"><img class="icon" src="img/${a.id}-icon.png" alt="" width="240" height="240">${x.name}</div><h1>${x.h1[0]} <span>${x.h1[1]}</span></h1><p>${x.lead}</p><div class="acts"><a class="go mint" href="${a.store}">${t.get}</a></div><p class="small">${x.small}</p></div><img class="phone" src="img/${a.id}-${l}-home.webp" alt="${x.name}" width="600" height="1261"></div></section>
 <section class="pad" data-sky="0,0,1.3,-.3,1,.9,.5"><div class="in"><div class="top rise"><h2>${x.fh}</h2></div><div class="feat">${x.f.map(([i,h,p])=>`<div class="rise"><h3>${h}</h3><p>${p}</p><div class="pic"><img loading="lazy" src="img/${a.id}-${l}-${i}.webp" alt="" width="600" height="1261"></div></div>`).join('')}${x.t.map(([h,p])=>`<div class="third rise"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="legal">${['privacy','terms'].map((k,i)=>`<a class="more" href="${a.legal+k}.html">${t.pr[i]}</a>`).join('')}</div></div></section>`)}}
+// Khattit: support and privacy only, not linked from the menus until the app is released.
+const K=require('./khattit.js')(MAIL);
+for(const l of['ar','en'])for(const k of['support','privacy']){const o=l==='ar'?'en':'ar',x=K[l],d=x[k],f=(g,n)=>`khattit/${n+L[g].sfx}/index.html`;
+page(l,f(l,k),f(o,k),`${d.title} | ${L[l].brand}`,d.desc,'doc',`<article class="in"><div class="name"><img class="icon" src="/img/khattit-icon.png" alt="" width="240" height="240">${x.name}</div>
+<nav class="tabs">${['support','privacy'].map((n,i)=>`<a href="/khattit/${n+L[l].sfx}/"${n===k?' aria-current="page"':''}>${x.tabs[i]}</a>`).join('')}</nav>
+<h1>${d.title}</h1>${d.date?`<p class="date">${d.date}</p>`:''}<p class="lead">${d.lead}</p>
+${d.s.map(([h,b])=>`<section><h2>${h}</h2>${b}</section>`).join('\n')}</article>`,'/')}
 page('ar','404.html','en.html','الصفحة غير موجودة','الصفحة غير موجودة','home-page',`<section class="hero" data-sky=".5,0,1.2,-.6,.6,0,.8"><div class="in"><div><h1>الصفحة غير موجودة</h1><p>يمكن الرابط تغيّر أو فيه خطأ.<br><span lang="en" dir="ltr">This page does not exist.</span></p><div class="acts"><a class="go" href="/">ارجع للرئيسية</a></div></div></div></section>`,'/');

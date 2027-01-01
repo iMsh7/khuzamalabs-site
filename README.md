@@ -8,4 +8,6 @@ The pages, `style.css` and `site.js` at the top level are generated. Edit the fi
 
 To add an app, add it to `APPS` in `src/build.js` and put its icon and screenshots in `img/`. Released apps only.
 
+Khattit has support and privacy pages only (`khattit/`, text in `src/khattit.js`). The app opens these links, so never rename them. When it is released, also add it to `APPS`.
+
 Fonts: Alexandria, SIL Open Font License.

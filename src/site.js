@@ -10,6 +10,7 @@ const onScroll=()=>{bar.classList.toggle('on',scrollY>30);
  if(!still)for(const w of words){const r=w.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(innerHeight*.3);w.style.setProperty('--k',Math.round(Math.max(0,Math.min(1,p))*100)+'%')}};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+if(!document.querySelector('[data-sky]'))return; // text pages have no beads
 const cv=document.getElementById('sky'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
 if(!gl)return;
 const D=/*DOTS*/[];
