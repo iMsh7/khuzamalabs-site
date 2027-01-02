@@ -16,14 +16,14 @@ ar:{dir:'rtl',home:'index.html',sfx:'',brand:'خزامى لابز',other:'Englis
  apps:'تطبيقاتنا',appsp:'كل تطبيق يبدأ من مشكلة نعرفها، ونشتغل عليه لين يصير استخدامه سهل.',know:'تعرّف عليه',get:'حمّله من App Store',
  story:['الخزامى زهرة برية تطلع في أرضنا بعد المطر. صغيرة وبسيطة، لكن أثرها يبقى.','ونبغى تطبيقاتنا كذا: خفيفة، واضحة، وتخدمك بدون ما تتعبك.'],
  why:'ليش خزامى؟',waysh:'كيف نبني',ways:[['العربية من البداية','نصمّم للعربي من أول شاشة: الاتجاه، والكلام، والتاريخ الهجري.'],['خصوصيتك لك','ما نطلب إلا اللي يحتاجه التطبيق، ونقول لك بوضوح وين تروح بياناتك.'],['شيء واحد، بإتقان','نفضّل تطبيق يسوّي شغلته صح على تطبيق فيه كل شيء.']],
- talk:'خلّنا نسمع منك',talkp:'سؤال، اقتراح، أو مشكلة تتمنى لها تطبيق؟ راسلنا.',links:'روابط خزامى لابز',tag:'تطبيقات تسهّل يومك',site:'موقعنا',mail:'راسلنا',foot:'خزامى لابز، السعودية',pr:['خصوصية منتبه','شروط منتبه']},
+ talk:'خلّنا نسمع منك',talkp:'سؤال، اقتراح، أو مشكلة تتمنى لها تطبيق؟ راسلنا.',links:'روابط خزامى لابز',tag:'تطبيقات تسهّل يومك',site:'موقعنا',mail:'راسلنا',pr:['خصوصية منتبه','شروط منتبه']},
 en:{dir:'ltr',home:'en.html',sfx:'-en',brand:'Khuzama Labs',other:'العربية',skip:'Skip to content',
  desc:'Khuzama Labs makes simple apps that ease your day. Our first app, Muntabih, is on the App Store now.',
  nav:['Products','About us','Contact'],h1:['We make apps','that ease your day'],lead:'Your time is worth more than the small stuff. Leave that to us.',pitch:['Your day is full of little things to remember, sort and keep track of.','We turn them into apps you open, finish with, and get back to your life.'],endh:'Leave the rest to us.',see:'See our apps',
  apps:'Our apps',appsp:'Every app starts with a problem we know first-hand, and we keep working until it is easy to use.',know:'Take a closer look',get:'Get it on the App Store',
  story:['Khuzama is Arabic for lavender, a wildflower that appears in our desert after the rain. Small and simple, and it stays with you.','We want our apps to feel the same: light, clear, and helpful without asking much of you.'],
  why:'Why Khuzama?',waysh:'How we build',ways:[['Arabic from the start','We design for Arabic from the first screen: direction, wording and Hijri dates.'],['Your privacy is yours','We ask only for what the app needs, and tell you plainly where your data goes.'],['One thing, done well','We would rather make an app that does its job properly than one that does everything.']],
- talk:'We would love to hear from you',talkp:'A question, an idea, or a problem you wish had an app? Write to us.',links:'Khuzama Labs links',tag:'Apps that ease your day',site:'Our website',mail:'Email us',foot:'Khuzama Labs, Saudi Arabia',pr:['Muntabih privacy','Muntabih terms']}};
+ talk:'We would love to hear from you',talkp:'A question, an idea, or a problem you wish had an app? Write to us.',links:'Khuzama Labs links',tag:'Apps that ease your day',site:'Our website',mail:'Email us',pr:['Muntabih privacy','Muntabih terms']}};
 const APPS=[{id:'muntabih',store:'https://apps.apple.com/app/id6844005143',legal:'https://imsh7.github.io/muntabih-site/',
  ar:{name:'منتبه',line:'يذكّرك قبل ما تنتهي أوراقك وضماناتك واشتراكاتك.',h1:['لا يفوتك','موعد تجديد'],lead:'الجواز، الهوية، التأمين، الضمان، والاشتراكات. سجّل التاريخ مرة وحدة، و«منتبه» يذكّرك قبلها بوقت.',
   small:'التحميل مجاني، مع اشتراك Pro اختياري. لأجهزة iPhone بنظام iOS 26 أو أحدث. الصور من التطبيق ببيانات تجريبية.',fh:'كل مواعيدك في مكان واحد',
@@ -68,7 +68,7 @@ ${cls==='bio'?'':`<header class="bar"><a class="home" href="${h}">${word()}</a><
 <main id="main">
 ${main}
 </main>
-${cls==='bio'?'':`<footer><div class="in"><div class="big" aria-hidden="true">${word()}</div><div class="rows"><nav>${[['products',0],['about',1],['contact',2]].map(([f,i])=>`<a href="${abs+f+t.sfx}.html">${t.nav[i]}</a>`).join('')}</nav><div class="social">${SOC.map(([a,x])=>`<a href="${x}" aria-label="${a}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[a]}"/></svg></a>`).join('')}</div></div><p class="fine">${t.foot}</p></div></div></footer>`}
+${cls==='bio'?'':`<footer><div class="in"><div class="big" aria-hidden="true">${word()}</div><div class="rows"><nav>${[['products',0],['about',1],['contact',2]].map(([f,i])=>`<a href="${abs+f+t.sfx}.html">${t.nav[i]}</a>`).join('')}</nav><div class="social">${SOC.map(([a,x])=>`<a href="${x}" aria-label="${a}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[a]}"/></svg></a>`).join('')}</div></div><p class="fine" lang="en" dir="ltr">© ${new Date().getFullYear()} Khuzama Labs. All rights reserved.</p></div></div></footer>`}
 <script src="${abs}site.js"></script>
 </body>
 </html>
