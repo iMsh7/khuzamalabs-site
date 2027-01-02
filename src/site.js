@@ -4,6 +4,12 @@
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches,rtl=root.dir==='rtl';
 root.classList.add('js');
 if(/\.html$/.test(location.pathname)&&location.hostname==='khuzamalabs.com')history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
+// Email links do nothing without a mail app, so a click also copies the address and says so.
+const toast=document.createElement('p');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);let gone;
+document.addEventListener('click',async e=>{const m=e.target.closest('a[href^="mailto:"]');if(!m)return;
+ const ad=m.getAttribute('href').slice(7).split('?')[0],ar=root.lang==='ar';let ok=true;try{await navigator.clipboard.writeText(ad)}catch{ok=false}
+ const b=document.createElement('b');b.dir='ltr';b.textContent=ad;toast.replaceChildren(ok?(ar?'نسخنا لك الإيميل':'Email address copied'):(ar?'راسلنا على':'Write to us at'),b);
+ toast.classList.add('up');clearTimeout(gone);gone=setTimeout(()=>toast.classList.remove('up'),6000)});
 const bar=document.querySelector('.bar'),words=[...document.querySelectorAll('.story i')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rise,.wait').forEach(e=>io.observe(e));

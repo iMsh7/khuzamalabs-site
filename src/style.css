@@ -95,6 +95,8 @@ footer .social{display:flex;gap:10px}footer .social a{width:46px;justify-content
 .bio ul{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}.bio li{grid-column:span 2}.bio li:nth-child(n+4){grid-column:span 3}.bio li a{display:grid;place-items:center;min-height:56px;border-radius:16px;text-decoration:none;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.bio li a:hover{color:var(--lilac)}
 .bio .still{width:min(60vw,300px);top:40px;inset-inline:0;margin-inline:auto}
 
+.toast{position:fixed;z-index:30;bottom:24px;left:50%;width:max-content;max-width:calc(100vw - 32px);padding:12px 24px;border-radius:18px;background:var(--lilac);color:#160C20;text-align:center;line-height:1.6;box-shadow:0 12px 40px #000a;opacity:0;visibility:hidden;translate:-50% 16px;transition:opacity .25s,translate .25s,visibility .25s}.toast.up{opacity:1;visibility:visible;translate:-50% 0}.toast b{display:block;font-weight:600;user-select:all}.bio .toast{margin:0;font-size:16px;color:#160C20}
+
 .js .rise{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.js .rise.in-view{opacity:1;transform:none}
 @media(max-width:900px){
 .show,.ways,.app .hero .in{grid-template-columns:minmax(0,1fr)}.ways h2{position:static}
