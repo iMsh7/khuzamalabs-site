@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-// Khuzama Labs contact form: saves each message in this sheet and emails it to us.
+// Khuzama Labs contact form: saves each message in the Messages tab and emails it to us.
 const TO = 'info@khuzamalabs.com';
 
 function doPost(e) {
@@ -17,8 +17,7 @@ function doPost(e) {
     if (!d.botcheck && name && message && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) && count < 30) {
       cache.put('count', String(count + 1), 600); // stops a flood of spam
       const text = v => /^[=+\-@]/.test(v) ? "'" + v : v; // never run as a formula
-      SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
-        .appendRow([new Date(), text(name), text(email), text(message)]);
+      messagesTab().appendRow([new Date(), text(name), text(email), text(message)]);
       ok = true;
       try {
         MailApp.sendEmail({ to: TO, replyTo: email, name: 'khuzamalabs.com',
@@ -30,4 +29,20 @@ function doPost(e) {
   lock.releaseLock();
   return ContentService.createTextOutput(JSON.stringify({ success: ok }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Makes the Messages tab the first time.
+function messagesTab() {
+  const file = SpreadsheetApp.getActiveSpreadsheet();
+  let tab = file.getSheetByName('Messages');
+  if (!tab) {
+    tab = file.insertSheet('Messages', 0);
+    tab.appendRow(['Date', 'Name', 'Email', 'Message']);
+    tab.getRange('A1:D1').setFontWeight('bold').setBackground('#DBABFF');
+    tab.getRange('A:D').setVerticalAlignment('top').setWrap(true);
+    tab.getRange('A:A').setNumberFormat('d mmm yyyy, h:mm am/pm');
+    tab.setFrozenRows(1);
+    [170, 170, 230, 520].forEach((w, i) => tab.setColumnWidth(i + 1, w));
+  }
+  return tab;
 }
