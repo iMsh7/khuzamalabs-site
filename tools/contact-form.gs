@@ -46,3 +46,34 @@ function messagesTab() {
   }
   return tab;
 }
+
+// Run once to style the Messages tab.
+function design() {
+  const file = SpreadsheetApp.getActiveSpreadsheet();
+  file.setSpreadsheetTimeZone('Asia/Riyadh');
+  const tab = messagesTab();
+  if (tab.getMaxColumns() < 5) tab.insertColumnsAfter(4, 5 - tab.getMaxColumns());
+  if (tab.getMaxColumns() > 5) tab.deleteColumns(6, tab.getMaxColumns() - 5);
+  [190, 180, 250, 560, 120].forEach((w, i) => tab.setColumnWidth(i + 1, w));
+  tab.setHiddenGridlines(true).setTabColor('#DBABFF');
+  tab.getRange('A:E').setFontFamily('Alexandria').setFontSize(11).setFontColor('#2A1F36')
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(true);
+  tab.getRange('A1:E1').setValues([['Date', 'Name', 'Email', 'Message', 'Status']])
+    .setBackground('#0B090E').setFontColor('#DBABFF').setFontWeight('bold').setFontSize(12);
+  tab.getRange('B2:B').setFontWeight('bold');
+  tab.getRange('A2:A').setNumberFormat('d mmm yyyy, h:mm am/pm').setFontColor('#7A6A8C');
+  tab.setRowHeight(1, 48);
+  tab.setRowHeights(2, tab.getMaxRows() - 1, 42);
+  tab.getBandings().forEach(b => b.remove());
+  const rows = tab.getRange('A2:E');
+  rows.applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, false, false)
+    .setFirstRowColor('#FFFFFF').setSecondRowColor('#F7F1FC');
+  tab.getRange('E2:E').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Waiting', 'Replied'], true).build());
+  const rule = (test, back, font) => SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(test).setBackground(back).setFontColor(font);
+  tab.setConditionalFormatRules([
+    rule('=$E2="Replied"', '#E3F6EC', '#1E6B47').setRanges([tab.getRange('E2:E')]).build(),
+    rule('=$E2="Waiting"', '#FFE9CC', '#8A4B00').setRanges([tab.getRange('E2:E')]).build()
+  ]);
+}
