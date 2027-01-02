@@ -3,6 +3,7 @@
 (()=>{
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches,rtl=root.dir==='rtl';
 root.classList.add('js');
+if(/\.html$/.test(location.pathname)&&location.hostname==='khuzamalabs.com')history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 const bar=document.querySelector('.bar'),words=[...document.querySelectorAll('.story i')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rise,.wait').forEach(e=>io.observe(e));

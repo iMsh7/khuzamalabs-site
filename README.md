@@ -8,6 +8,8 @@ The pages, `style.css` and `site.js` at the top level are generated. Edit the fi
 
 `links.html` and `links-en.html` are the page for the social profiles. Nothing in the menus links to them.
 
+Links have no `.html`: GitHub Pages serves `about.html` at `/about`. To test locally, use a server that does the same.
+
 To add an app, add it to `APPS` in `src/build.js` and put its icon and screenshots in `img/`. Released apps only.
 
 Khattit has support and privacy pages only (`khattit/`, text in `src/khattit.js`). The app opens these links, so never rename them. When it is released, also add it to `APPS`.

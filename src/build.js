@@ -34,15 +34,19 @@ const APPS=[{id:'muntabih',store:'https://apps.apple.com/app/id6844005143',legal
   f:[['item','See what is left at a glance','A clear countdown for every item, with its date, repeat and reminders.',''],['add','One for each car and person','Name your own categories and pick the icon and colour.',''],['costs','Know your monthly costs','What is paid and what is coming up, by category.',''],['widgets','Right on your Home Screen','Your next date without opening the app. Part of Pro.','']],
   t:[['Hijri and Gregorian','Show dates in the Hijri calendar, the Gregorian calendar, or both.'],['Scan the paper','Muntabih reads the expiry date from a photo. Part of Pro.'],['No ads, no tracking','We have no servers receiving your data, and we never collect or sell it.']]}}];
 const URL_='https://khuzamalabs.com/';
+// Page addresses without .html: khuzamalabs.com/about
+const clean=(p,...v)=>String.raw({raw:p},...v).replace(/(href|content)="(https:\/\/khuzamalabs\.com)?\/?([a-z0-9-]+)\.html"/g,(m,k,d='',f)=>`${k}="${d}/${f==='index'?'':f}"`);
 // The language switch: one link, the knob sits on the current language.
 const swap=(l,href)=>{const o=l==='ar'?'en':'ar';return`<a class="swap" href="${href}" hreflang="${o}" lang="${o}" aria-label="${L[l].other}"><span${l==='en'?' class="on"':''} lang="en">EN</span><span${l==='ar'?' class="on"':''} lang="ar">ع</span></a>`};
 const page=(l,file,twin,title,desc,cls,main,abs='')=>{const t=L[l],o=l==='ar'?'en':'ar',other=abs?(abs+twin).replace(/\/index\.html$/,'/'):twin,h=abs+t.home,u=f=>URL_+f.replace(/index\.html$/,''),ar=l==='ar'?file:twin,en=l==='ar'?twin:file;
-fs.mkdirSync(path.dirname(S+file),{recursive:true});fs.writeFileSync(S+file,`<!DOCTYPE html>
+fs.mkdirSync(path.dirname(S+file),{recursive:true});fs.writeFileSync(S+file,clean`<!DOCTYPE html>
 <html lang="${l}" dir="${t.dir}">
 <head>
 <meta charset="utf-8">
 <title>${title}</title>
 <meta name="claude:search" content="Website of Khuzama Labs, a maker of simple mobile apps, in Arabic and English. Visitors see its released apps, starting with the Muntabih expiry reminder, read about the brand and get in touch. Dark pages over a moving 3D field of lilac beads shaped like the logo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${desc}">
 <meta name="theme-color" content="#0B090E">
