@@ -4,6 +4,13 @@
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches,rtl=root.dir==='rtl';
 root.classList.add('js');
 if(/\.html$/.test(location.pathname)&&location.hostname==='khuzamalabs.com')history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
+// The contact form. It says "sent" only when the service confirms it.
+const form=document.querySelector('.write');
+if(form)form.addEventListener('submit',async e=>{e.preventDefault();const ar=root.lang==='ar',said=form.querySelector('.said'),btn=form.querySelector('button'),d=Object.fromEntries(new FormData(form));if(d.botcheck)return;delete d.botcheck;
+ btn.disabled=true;said.className='said';said.textContent=ar?'جاري الإرسال…':'Sending…';let ok=false;
+ try{if(form.dataset.key){const r=await fetch(form.action,{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({...d,access_key:form.dataset.key,subject:'Website message from '+d.name,from_name:'khuzamalabs.com',replyto:d.email})});ok=r.ok&&(await r.json()).success===true}}catch{}
+ btn.disabled=false;said.classList.add(ok?'yes':'no');
+ said.textContent=ok?(ar?'وصلتنا رسالتك، ونرد عليك قريب.':'We got your message and will reply soon.'):(ar?'ما انرسلت الرسالة. جرّب مرة ثانية، أو راسلنا على الإيميل تحت.':'Your message was not sent. Try again, or use the email address below.');if(ok)form.reset()});
 // Email links do nothing without a mail app, so a click also copies the address and says so.
 const toast=document.createElement('p');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);let gone;
 document.addEventListener('click',async e=>{const m=e.target.closest('a[href^="mailto:"]');if(!m)return;
